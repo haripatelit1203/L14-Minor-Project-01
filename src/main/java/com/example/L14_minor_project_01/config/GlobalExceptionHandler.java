@@ -1,4 +1,4 @@
-package com.example.L14_minor_project_01;
+package com.example.L14_minor_project_01.config;
 
 import com.example.L14_minor_project_01.DTO.ResponseDTO;
 import com.example.L14_minor_project_01.Exception.NotFoundException;

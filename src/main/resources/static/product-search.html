@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f6f8fa; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { margin-top: 0; }
+        .search-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+        input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #007bff; color: white; border: none; border-radius: 4px; padding: 10px 15px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .product-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .product-card { border: 1px solid #eee; border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .product-card img { width: 100%; height: 150px; object-fit: contain; border-radius: 8px; margin-bottom: 10px; }
+        .product-card h4 { margin: 5px 0; font-size: 16px; }
+        .product-card p { color: #555; font-size: 14px; }
+        .product-card .price { font-weight: bold; color: #007bff; margin-top: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Search Products</h2>
+    <div class="search-bar">
+        <input type="text" id="keyword" placeholder="Enter keyword" />
+        <button id="searchBtn">Search</button>
+    </div>
+
+    <div id="productList" class="product-list"></div>
+</div>
+
+<script>
+    document.getElementById('searchBtn').addEventListener('click', async () => {
+      const keyword = document.getElementById('keyword').value.trim();
+      if (!keyword) {
+        alert('Please enter a keyword');
+        return;
+      }
+      const url = `http://localhost:8080/api/customer/products?keyword=${encodeURIComponent(keyword)}&pageSize=20&pageNo=0`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const products = await response.json();
+        renderProducts(products);
+      } catch (error) {
+        console.error('Error fetching products:', error);
+        document.getElementById('productList').innerHTML = `<p style='color:red;'>Failed to load products. Check console or API server.</p>`;
+      }
+    });
+
+    function renderProducts(products) {
+      const container = document.getElementById('productList');
+      if (!Array.isArray(products) || products.length === 0) {
+        container.innerHTML = '<p>No products found.</p>';
+        return;
+      }
+
+      container.innerHTML = products.map(p => `
+        <div class="product-card">
+          <img src="${p.imageUrl || ''}" alt="${p.name}" />
+          <h4>${p.name}</h4>
+          <p>${p.description || ''}</p>
+          <div class="price">$${p.price}</div>
+        </div>
+      `).join('');
+    }
+</script>
+</body>
+</html>

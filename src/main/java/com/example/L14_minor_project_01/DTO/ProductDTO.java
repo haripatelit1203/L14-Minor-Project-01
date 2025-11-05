@@ -33,6 +33,7 @@ public class ProductDTO {
                 .categoryId(product.getCategory().getId())
                 .companyId(product.getCompany().getId())
                 .description(product.getDescription())
+                .imageUrl(product.getImageUrl())
                 .build();
         return productDTO;
     }

@@ -7,6 +7,7 @@ import com.example.L14_minor_project_01.DTO.ResponseDTO;
 import com.example.L14_minor_project_01.Exception.NotFoundException;
 import com.example.L14_minor_project_01.Repo.UserRepo;
 import com.example.L14_minor_project_01.Service.AdminService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = "ADMIN Panel APIs", description = "APIs for managing Sellers, Company, Category")
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
