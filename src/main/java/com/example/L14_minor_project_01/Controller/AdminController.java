@@ -8,6 +8,7 @@ import com.example.L14_minor_project_01.Exception.NotFoundException;
 import com.example.L14_minor_project_01.Repo.UserRepo;
 import com.example.L14_minor_project_01.Service.AdminService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,7 +36,7 @@ public class AdminController {
 
 
     @PostMapping("/seller")
-    public ResponseEntity<CreateResponseDTO> createSeller(@RequestBody CreateSellerRequestDTO createSellerRequestDTO){
+    public ResponseEntity<CreateResponseDTO> createSeller(@RequestBody @Valid CreateSellerRequestDTO createSellerRequestDTO){
         LOGGER.info("Creating Seller");
         return ResponseEntity.ok(adminService.createSeller(createSellerRequestDTO));
     }

@@ -38,7 +38,7 @@
         alert('Please enter a keyword');
         return;
       }
-      const url = `http://localhost:8080/api/customer/products?keyword=${encodeURIComponent(keyword)}&pageSize=20&pageNo=0`;
+      const url = `http://localhost:8080/public/products?keyword=${encodeURIComponent(keyword)}&pageSize=20&pageNo=0`;
 
       try {
         const response = await fetch(url);

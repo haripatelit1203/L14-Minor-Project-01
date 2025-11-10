@@ -8,6 +8,7 @@ import com.example.L14_minor_project_01.Repo.ProductRepo;
 import com.example.L14_minor_project_01.Repo.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,7 +46,7 @@ public class CustomerService {
     @Transactional
     public OrderDetailDTO addToOrder(AddToOrderDTO addToOrderDTO) throws NotFoundException{
         Product product = productRepo.findById(addToOrderDTO.getProductId()).orElseThrow(()->new NotFoundException("Product Does not Exist"));
-        User user = userRepo.findById(addToOrderDTO.getUserId()).get();
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         List<Order> orderList = orderRepo.findByStatusAndUser(OrderStatus.DRAFT,user);
         Order existingOrder;
         if(!orderList.isEmpty()){

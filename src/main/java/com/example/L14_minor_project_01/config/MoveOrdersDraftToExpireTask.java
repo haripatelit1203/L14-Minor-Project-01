@@ -21,7 +21,7 @@ public class MoveOrdersDraftToExpireTask {
     @Autowired
     private OrderRepo orderRepo;
 
-    @Scheduled(fixedDelay = 60000)
+    //@Scheduled(fixedDelay = 60000)
     void markOrdersExpire(){
         LOGGER.info("Starting MarkOrdersExpire");
 

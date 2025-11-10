@@ -13,6 +13,7 @@ import com.example.L14_minor_project_01.Repo.UserRepo;
 import jakarta.persistence.EntityManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -32,6 +33,9 @@ public class AdminService {
 
     @Autowired
     private UserRepo userRepo;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Transactional
     public CreateResponseDTO createCompany(@RequestBody CreateCompnanyRequestDTO createCompnanyRequestDTO){
@@ -55,6 +59,7 @@ public class AdminService {
         user.setCompany(company);
         user.setEmail(createSellerRequestDTO.getEmail());
         user.setRole(Role.SELLER);
+        user.setPassword(passwordEncoder.encode(createSellerRequestDTO.getPassword()));
         entityManager.persist(user);
         CreateResponseDTO responseDTO = new CreateResponseDTO();
         responseDTO.setId(user.getId());

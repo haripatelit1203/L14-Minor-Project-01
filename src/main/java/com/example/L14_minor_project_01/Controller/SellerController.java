@@ -3,6 +3,7 @@ package com.example.L14_minor_project_01.Controller;
 import com.example.L14_minor_project_01.DTO.CreateResponseDTO;
 import com.example.L14_minor_project_01.DTO.ProductDTO;
 import com.example.L14_minor_project_01.DTO.ResponseDTO;
+import com.example.L14_minor_project_01.Entity.User;
 import com.example.L14_minor_project_01.Exception.NotFoundException;
 import com.example.L14_minor_project_01.Service.SellerService;
 import org.apache.commons.csv.CSVFormat;
@@ -13,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -49,7 +51,7 @@ public class SellerController {
     }
 
     @PutMapping("/product/{id}")
-    public ResponseEntity<ResponseDTO> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO){
+    public ResponseEntity<ResponseDTO> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) throws NotFoundException{
         return ResponseEntity.ok(sellerService.updateProduct(id,productDTO));
     }
 
@@ -99,13 +101,13 @@ public class SellerController {
         BufferedReader fileReader = new BufferedReader(new InputStreamReader(file.getInputStream()));
         CSVParser csvParser = new CSVParser(fileReader, CSVFormat.DEFAULT.withFirstRecordAsHeader().withIgnoreHeaderCase().withTrim());
         List<CSVRecord> csvRecords = csvParser.getRecords();
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         for (CSVRecord csvRecord : csvRecords){
             ProductDTO requestDTO = new ProductDTO();
             requestDTO.setName(csvRecord.get("name"));
             requestDTO.setDescription(csvRecord.get("description"));
             requestDTO.setPrice(Double.valueOf(csvRecord.get("price")));
             requestDTO.setActive(Boolean.valueOf(csvRecord.get("active")));
-            requestDTO.setCompanyId(Long.valueOf(csvRecord.get("companyId")));
             requestDTO.setImageUrl(csvRecord.get("imageUrl"));
             requestDTO.setCategoryId(Long.valueOf(csvRecord.get("categoryId")));
             CreateResponseDTO responseDTO = sellerService.createProduct(requestDTO);

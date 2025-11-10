@@ -20,12 +20,7 @@ public class CustomerController {
     @Autowired
     private CustomerService customerService;
 
-    @GetMapping("/products")
-    public ResponseEntity<List<ProductDTO>> getProductsByKeyword(@RequestParam String keyword, @RequestParam Integer pageSize, @RequestParam Integer pageNo){
-        Pageable pageable = Pageable.ofSize(pageSize)
-                .withPage(pageNo);
-        return ResponseEntity.ok(customerService.getProductByKeyword(keyword,pageable));
-    }
+
 
     @GetMapping("/product/{id}")
     public ResponseEntity<ProductDTO> getProduct(@PathVariable Long id){

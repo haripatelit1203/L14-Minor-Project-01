@@ -8,5 +8,4 @@ import lombok.Setter;
 public class AddToOrderDTO {
     private Long productId;
     private Integer quantity;
-    private Long userId;
 }
