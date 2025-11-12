@@ -8,6 +8,7 @@ import com.example.L14_minor_project_01.Repo.ProductRepo;
 import com.example.L14_minor_project_01.Repo.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,12 +28,20 @@ public class CustomerService {
     @Autowired
     private OrderRepo orderRepo;
 
+    @Autowired
+    private RedisTemplate<String,List<ProductDTO>> redisTemplate;
+
     public List<ProductDTO>  getProductByKeyword(String keyword, Pageable pageable){
-        List<Product> productList = productRepo.findByNameContaining(keyword,pageable);
-        List<ProductDTO> result = new ArrayList<>();
-        for(Product product : productList){
-            ProductDTO productDTO = ProductDTO.buildDTOFromProduct(product);
-            result.add(productDTO);
+        String key = "Search:"+keyword+":"+pageable.getPageNumber()+":"+pageable.getPageSize();
+        List<ProductDTO> result = redisTemplate.opsForValue().get(key);
+        if(result == null){
+            List<Product> productList = productRepo.findByNameContaining(keyword,pageable);
+            result = new ArrayList<>();
+            for(Product product : productList){
+                ProductDTO productDTO = ProductDTO.buildDTOFromProduct(product);
+                result.add(productDTO);
+            }
+            redisTemplate.opsForValue().set(key,result);
         }
         return result;
     }

@@ -18,6 +18,8 @@ import java.util.List;
 @Getter
 @Setter
 public class User implements UserDetails {
+
+    private static final long serialVersionUID = 1l;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

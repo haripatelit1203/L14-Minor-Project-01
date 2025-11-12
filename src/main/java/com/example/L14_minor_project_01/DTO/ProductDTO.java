@@ -3,12 +3,16 @@ package com.example.L14_minor_project_01.DTO;
 import com.example.L14_minor_project_01.Entity.Product;
 import lombok.*;
 
+import java.io.Serializable;
+
 @Getter
 @Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ProductDTO {
+public class ProductDTO implements Serializable {
+
+    private static final long serialVersionUID = 1l;
 
     private Long id;
     private String name;
